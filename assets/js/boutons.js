@@ -113,22 +113,17 @@
   // la nouvelle page s'ouvre depuis ce rectangle (voir transition.js).
   function grow(a, el) {
     el = el || a;
-    el.classList.add(el.matches(".btn, .card") ? "is-going" : "is-chosen", "is-going");
-    var group = a.closest(".nav, .footer, .toc, .localnav");
-    if (group) group.classList.add("has-chosen");
-    setTimeout(function () {
-      var r = el.getBoundingClientRect();
-      var rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
-      // Le lien devient sa propre couche : il s'efface pendant que la page sort de lui
-      el.style.viewTransitionName = "lb-pick";
-      try {
-        sessionStorage.setItem("lb-grow", JSON.stringify({
-          x: r.left, y: r.top, w: r.width, h: r.height,
-          r: Math.min(rad, r.height / 2), t: Date.now()
-        }));
-      } catch (e) {}
-      location.href = a.href;
-    }, 170);
+    // Une seule animation : le texte disparaît d'un coup et la page sort aussitôt du bouton
+    var r = el.getBoundingClientRect();
+    var rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
+    el.classList.add("is-going");
+    try {
+      sessionStorage.setItem("lb-grow", JSON.stringify({
+        x: r.left, y: r.top, w: r.width, h: r.height,
+        r: Math.min(rad, r.height / 2), t: Date.now()
+      }));
+    } catch (e) {}
+    location.href = a.href;
   }
 
   var launching = false;
