@@ -118,6 +118,8 @@
     setTimeout(function () {
       var r = a.getBoundingClientRect();
       var rad = parseFloat(getComputedStyle(a).borderTopLeftRadius) || 12;
+      // Le lien devient sa propre couche : il s'efface pendant que la page sort de lui
+      a.style.viewTransitionName = "lb-pick";
       try {
         sessionStorage.setItem("lb-grow", JSON.stringify({
           x: r.left, y: r.top, w: r.width, h: r.height,
@@ -182,6 +184,7 @@
 
   // Retour arrière du navigateur : tout reprend sa place
   window.addEventListener("pageshow", function () {
+    document.querySelectorAll("a").forEach(function (l) { if (l.style.viewTransitionName) l.style.viewTransitionName = ""; });
     launching = false;
     document.querySelectorAll(".veil, .lifted, .flood, .drip").forEach(function (v) { v.remove(); });
     document.querySelectorAll(".is-launch").forEach(function (el) { el.classList.remove("is-launch"); });
