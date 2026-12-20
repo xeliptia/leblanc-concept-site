@@ -227,3 +227,57 @@ main>.section,.section--soft{background:transparent!important}
   body{padding-bottom:0!important}
   .footer{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 }
+
+/* =====================================================================
+   Variante « fond photo » : les vraies photos du magasin derrière la page
+   ===================================================================== */
+html{background:#1a1f27}
+.scene--photo{background:#1a1f27}
+.scene__ph{position:absolute;inset:-4%;background-size:cover;background-position:center;
+  filter:blur(3px) saturate(1.05) brightness(.82);will-change:opacity,transform;transform:scale(1.1)}
+/* Voile sombre et vignettage, comme une photo d'ambiance : le contenu reste lisible */
+.scene--photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,18,32,.35),rgba(12,18,32,.15) 40%,rgba(12,18,32,.45)),
+             radial-gradient(120% 90% at 50% 40%,transparent 50%,rgba(6,8,12,.45))}
+
+/* Accueil : la photo du haut se fond dans le fond photo, sans ligne bleue nette */
+.hero{background:transparent}
+.hero__img{opacity:1;object-position:72% 55%;filter:saturate(.9) brightness(.78);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.hero::after{background:linear-gradient(90deg,rgba(12,18,32,.82) 0%,rgba(12,18,32,.55) 45%,rgba(12,18,32,.15) 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.hero .lead{color:#e4e7ee}
+.hero__img{animation:none;transform:none;inset:0;height:100%}
+.hero .container{padding-bottom:clamp(6rem,14vw,10rem)}
+
+/* Pas d'éclaircissement au survol des cartes */
+.card::after,.card:hover::after{display:none}
+/* Photos des cartes nettes, sans fondu vers le bas */
+.card__img{-webkit-mask-image:none;mask-image:none}
+.card__body{margin-top:0}
+/* Carte « Matériel professionnel » : fond plein pour un texte lisible */
+.grid .card.card--accent,.card.card--accent{background:var(--deep);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+.card.card--accent h3{color:#fff}
+.card.card--accent .card__body p{color:#d5dcec}
+.card.card--accent .card__more{color:#ff9a62}
+/* Galerie : plus de flou autour des photos larges, elles remplissent leur case */
+.gallery a.is-wide::before{display:none}
+.gallery a.is-wide img{object-fit:cover;filter:saturate(.95)}
+
+/* Grandes images du haut : un cadre arrondi net, posé sur le fond, sans fondu */
+.hero,.page-hero{background:#11151c;margin:14px clamp(10px,2vw,22px) 0;border-radius:28px;overflow:hidden;
+  box-shadow:0 30px 60px -25px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.hero__img,.page-hero img{opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;animation:none;transform:none}
+.hero::after,.page-hero::after{-webkit-mask-image:none;mask-image:none;
+  background:linear-gradient(90deg,rgba(10,12,16,.78) 0%,rgba(10,12,16,.5) 45%,rgba(10,12,16,.12) 100%)}
+.hero__img{object-position:center}
+.hero .container{padding-bottom:clamp(4rem,10vw,7rem)}
+.page-hero:has(> .container:only-child){background:rgba(17,21,28,.82)}
+/* Fond photo : photos de meilleure qualité, presque nettes */
+.scene__ph{filter:blur(1.5px) saturate(1.05) brightness(.7)}
+/* Grandes images à côté des textes : bords nets, cadre arrondi, plus de fondu */
+.split__media{-webkit-mask-image:none!important;mask-image:none!important;background:#fff;border-radius:26px;overflow:hidden;
+  box-shadow:0 24px 50px -22px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.18)}
+/* Images à côté des textes : plus de zoom, on voit la photo entière */
+.split__media img{transform:none!important}
+.split__media--produit img{object-fit:contain;padding:18px;background:#fff}
