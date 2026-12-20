@@ -111,15 +111,16 @@
 
   // La page suivante sort du lien cliqué : on note sa place et sa forme,
   // la nouvelle page s'ouvre depuis ce rectangle (voir transition.js).
-  function grow(a) {
-    a.classList.add("is-chosen");
+  function grow(a, el) {
+    el = el || a;
+    el.classList.add(el.matches(".btn, .card") ? "is-going" : "is-chosen", "is-going");
     var group = a.closest(".nav, .footer, .toc, .localnav");
     if (group) group.classList.add("has-chosen");
     setTimeout(function () {
-      var r = a.getBoundingClientRect();
-      var rad = parseFloat(getComputedStyle(a).borderTopLeftRadius) || 12;
+      var r = el.getBoundingClientRect();
+      var rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 12;
       // Le lien devient sa propre couche : il s'efface pendant que la page sort de lui
-      a.style.viewTransitionName = "lb-pick";
+      el.style.viewTransitionName = "lb-pick";
       try {
         sessionStorage.setItem("lb-grow", JSON.stringify({
           x: r.left, y: r.top, w: r.width, h: r.height,
@@ -150,45 +151,18 @@
     e.preventDefault();
     launching = true;
 
-    // Lien du menu, logo ou lien de texte : la page suivante sort de ce lien
-    if (!el.matches(".btn, .card")) {
-      grow(a);
-      return;
-    }
-
-    // Bouton ou carte : il grandit, le voile monte derrière lui, il reste visible
-    var r = el.getBoundingClientRect();
-    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    var far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
-    var veil = document.createElement("div");
-    veil.className = "veil";
-    veil.style.clipPath = "circle(" + Math.min(r.width, r.height) / 2 + "px at " + cx + "px " + cy + "px)";
-    document.body.appendChild(veil);
-    var copy = lift(el);
-    el.classList.add("is-launch");
-    // Indicateur de chargement dans la copie, à la place de l'icône
-    if (!el.classList.contains("card")) {
-      var oldSvg = copy.querySelector("svg");
-      if (oldSvg) oldSvg.remove();
-      copy.insertAdjacentHTML("afterbegin", '<span class="spin" aria-hidden="true"></span>');
-    }
-    requestAnimationFrame(function () {
-      copy.classList.add("is-up");
-      setTimeout(function () {
-        veil.classList.add("is-on");
-        veil.style.clipPath = "circle(" + far + "px at " + cx + "px " + cy + "px)";
-      }, 90);
-    });
-    setTimeout(function () { location.href = a.href; }, 820);
+    // Tout lien vers une autre page (menu, logo, bouton, carte) : son texte s'efface
+    // et la page suivante sort de lui
+    grow(a, el);
   }, true);
 
   // Retour arrière du navigateur : tout reprend sa place
   window.addEventListener("pageshow", function () {
-    document.querySelectorAll("a").forEach(function (l) { if (l.style.viewTransitionName) l.style.viewTransitionName = ""; });
+    document.querySelectorAll("a, .btn, .card").forEach(function (l) { if (l.style.viewTransitionName) l.style.viewTransitionName = ""; });
     launching = false;
     document.querySelectorAll(".veil, .lifted, .flood, .drip").forEach(function (v) { v.remove(); });
     document.querySelectorAll(".is-launch").forEach(function (el) { el.classList.remove("is-launch"); });
-    document.querySelectorAll(".is-chosen").forEach(function (el) { el.classList.remove("is-chosen"); });
+    document.querySelectorAll(".is-chosen, .is-going").forEach(function (el) { el.classList.remove("is-chosen", "is-going"); });
     document.querySelectorAll(".has-chosen, .keep").forEach(function (el) { el.classList.remove("has-chosen", "keep"); });
     document.documentElement.classList.remove("is-leaving");
   });
