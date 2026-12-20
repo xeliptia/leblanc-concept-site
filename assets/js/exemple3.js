@@ -311,7 +311,10 @@
     var end = foot ? foot.getBoundingClientRect().top + window.scrollY : doc.scrollHeight;
     var max = Math.min(doc.scrollHeight - VH, end - VH * 0.85) - start;
     var prog = max > 0 ? Math.min(1, Math.max(0, (window.scrollY - start) / max)) : 0;
-    svg.style.transform = "translate3d(0," + (-prog * (H - VH)).toFixed(1) + "px,0)";
+    // Le décor ne va jamais plus vite que la moitié de la page : sur une page courte
+    // (Contact, mentions légales), il descend moins loin au lieu de filer
+    var travel = Math.min(H - VH, Math.max(0, max) * 0.5);
+    svg.style.transform = "translate3d(0," + (-prog * travel).toFixed(1) + "px,0)";
   };
 
   var ticking = false;
