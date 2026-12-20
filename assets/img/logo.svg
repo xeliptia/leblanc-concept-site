@@ -1,30 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 9.5 94 80">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8.5 10.5 83 77">
 <defs>
-<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa44a"/><stop offset="1" stop-color="#f04f2a"/></linearGradient>
-<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35d3bb"/><stop offset="1" stop-color="#0c8f83"/></linearGradient>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a3cc0"/><stop offset="1" stop-color="#3a75f5"/></linearGradient>
-<filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feGaussianBlur stdDeviation="1.3"/></filter>
-<filter id="sh" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feGaussianBlur stdDeviation="1.6"/></filter>
-<path id="pt" d="M39.5 37.4 A15 15 0 1 0 39.5 56.6"/>
-<path id="pb" d="M60.5 37.4 A15 15 0 1 1 60.5 56.6"/>
-<path id="po" d="M63 26.5 A15 15 0 1 0 50 49 A15 15 0 1 1 37 71.5"/>
-<mask id="mt" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><use href="#pt" fill="none" stroke="#fff" stroke-width="13"/></mask>
-<mask id="mb" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><use href="#pb" fill="none" stroke="#fff" stroke-width="13"/></mask>
-<mask id="mo" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><use href="#po" fill="none" stroke="#fff" stroke-width="13"/></mask>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#f2542d"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cc7b0"/><stop offset="1" stop-color="#0f9c8f"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3fc4"/><stop offset="1" stop-color="#2f6bf0"/></linearGradient>
 </defs>
-<g fill="none" stroke-linecap="butt">
-<!-- ombre douce sous chaque forme -->
-<g filter="url(#sh)" stroke="#0b1530" stroke-opacity=".22" stroke-width="13" transform="translate(1 2)"><use href="#pt"/><use href="#pb"/><use href="#po"/></g>
-<!-- Turquoise -->
-<use href="#pt" stroke="url(#t)" stroke-width="13"/>
-<g mask="url(#mt)"><use href="#pt" stroke="#05332e" stroke-opacity=".35" stroke-width="12" transform="translate(2.4 2.8)" filter="url(#soft)"/><use href="#pt" stroke="#fff" stroke-opacity=".55" stroke-width="4.5" transform="translate(-2.2 -2.4)" filter="url(#soft)"/></g>
-<!-- Bleu -->
-<g filter="url(#sh)" stroke="#0b1530" stroke-opacity=".25" stroke-width="13" transform="translate(1 2)"><use href="#pb"/></g>
-<use href="#pb" stroke="url(#b)" stroke-width="13"/>
-<g mask="url(#mb)"><use href="#pb" stroke="#071548" stroke-opacity=".4" stroke-width="12" transform="translate(2.4 2.8)" filter="url(#soft)"/><use href="#pb" stroke="#fff" stroke-opacity=".5" stroke-width="4.5" transform="translate(-2.2 -2.4)" filter="url(#soft)"/></g>
-<!-- Orange, par-dessus -->
-<g filter="url(#sh)" stroke="#0b1530" stroke-opacity=".3" stroke-width="13" transform="translate(1 2)"><use href="#po"/></g>
-<use href="#po" stroke="url(#o)" stroke-width="13"/>
-<g mask="url(#mo)"><use href="#po" stroke="#5a1606" stroke-opacity=".38" stroke-width="12" transform="translate(2.4 2.8)" filter="url(#soft)"/><use href="#po" stroke="#fff" stroke-opacity=".6" stroke-width="4.5" transform="translate(-2.2 -2.4)" filter="url(#soft)"/></g>
+<g fill="none" stroke-width="14" stroke-linecap="butt">
+<path d="M43.03 37.4 A15 15 0 1 0 43.03 56.6" stroke="url(#t)"/>
+<path d="M56.97 37.4 A15 15 0 1 1 56.97 56.6" stroke="url(#b)"/>
+<path d="M63 24.5 A15 15 0 1 0 50 47 A15 15 0 1 1 37 69.5" stroke="url(#o)" transform="translate(0,2)"/>
 </g>
 </svg>
