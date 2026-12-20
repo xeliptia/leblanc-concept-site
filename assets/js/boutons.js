@@ -109,62 +109,23 @@
     return c;
   };
 
-  // Le bouton coule : sa couleur s'étale sur toute la largeur, puis descend
-  // jusqu'en bas de l'écran comme un liquide, avec quelques gouttes en avance.
-  function flood(a) {
-    var r = a.getBoundingClientRect();
-    var W = innerWidth, H = innerHeight;
-    var t = Math.max(0, r.top), b = Math.min(H, r.bottom), l = Math.max(0, r.left), rr = Math.min(W, r.right);
-    // 1. Le mot s'efface, le bouton se remplit de couleur
+  // La page suivante sort du lien cliqué : on note sa place et sa forme,
+  // la nouvelle page s'ouvre depuis ce rectangle (voir transition.js).
+  function grow(a) {
     a.classList.add("is-chosen");
     var group = a.closest(".nav, .footer, .toc, .localnav");
     if (group) group.classList.add("has-chosen");
-    var color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#c2410c";
-    var box = function (top, right, bottom, left, rad) {
-      return "inset(" + top + "px " + right + "px " + bottom + "px " + left + "px round " + rad + ")";
-    };
-    var start = box(t, W - rr, H - b, l, "14px");
-    var frames = [
-      { clipPath: start, offset: 0 },
-      // la couleur s'étale sur toute la largeur et commence à pendre
-      { clipPath: box(Math.max(0, t - 4), 0, Math.max(0, H - b - 50), 0, "0 0 46px 46px"), offset: 0.32 },
-      // elle coule vers le bas
-      { clipPath: box(Math.max(0, t - 30), 0, Math.max(0, H * 0.18), 0, "0 0 80px 80px"), offset: 0.68 },
-      { clipPath: box(0, 0, 0, 0, "0"), offset: 1 }
-    ];
-    var layer = function (bg, delay, z) {
-      var d = document.createElement("div");
-      d.className = "flood";
-      d.style.background = bg;
-      d.style.zIndex = z;
-      d.style.clipPath = start;
-      document.body.appendChild(d);
-      d.animate(frames, { duration: 760, delay: delay, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" });
-      return d;
-    };
     setTimeout(function () {
-      // une couche claire part devant, la couleur du site suit juste derrière
-      layer("#f08a4b", 0, 500);
-      layer(color, 90, 501);
-      // des gouttes tombent en avance sous le bouton
-      for (var i = 0; i < 4; i++) {
-        var w = 10 + Math.random() * 14;
-        var x = l + Math.random() * Math.max(20, rr - l - w);
-        var g = document.createElement("div");
-        g.className = "drip";
-        g.style.background = i % 2 ? color : "#f08a4b";
-        g.style.left = x + "px";
-        g.style.top = (b - 6) + "px";
-        g.style.width = w + "px";
-        g.style.height = (w * 1.6) + "px";
-        document.body.appendChild(g);
-        g.animate([
-          { transform: "translateY(0) scaleY(.6)", opacity: 1 },
-          { transform: "translateY(" + ((H - b) * 0.5) + "px) scaleY(1.6)", opacity: 1, offset: 0.6 },
-          { transform: "translateY(" + (H - b + 40) + "px) scaleY(1.2)", opacity: 1 }
-        ], { duration: 520 + Math.random() * 200, delay: 60 + i * 50, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" });
-      }
-    }, 140);
+      var r = a.getBoundingClientRect();
+      var rad = parseFloat(getComputedStyle(a).borderTopLeftRadius) || 12;
+      try {
+        sessionStorage.setItem("lb-grow", JSON.stringify({
+          x: r.left, y: r.top, w: r.width, h: r.height,
+          r: Math.min(rad, r.height / 2), t: Date.now()
+        }));
+      } catch (e) {}
+      location.href = a.href;
+    }, 170);
   }
 
   var launching = false;
@@ -187,11 +148,9 @@
     e.preventDefault();
     launching = true;
 
-    // Lien du menu, logo ou lien de texte : le mot s'efface, puis le bouton se remplit
-    // de couleur et coule vers le bas en s'agrandissant jusqu'à couvrir tout l'écran.
+    // Lien du menu, logo ou lien de texte : la page suivante sort de ce lien
     if (!el.matches(".btn, .card")) {
-      flood(a);
-      setTimeout(function () { location.href = a.href; }, 1020);
+      grow(a);
       return;
     }
 
