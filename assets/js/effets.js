@@ -111,15 +111,6 @@
     document.querySelectorAll(".section-head, .split > div, .gallery").forEach(function (el) { io.observe(el); });
   }
 
-  // 8. Reflet qui suit la souris sur les cartes
-  document.querySelectorAll(".card").forEach(function (c) {
-    c.addEventListener("pointermove", function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      c.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-  });
-
   var pipe = null, len = 0;
   var buildPipe = function () {};
 
