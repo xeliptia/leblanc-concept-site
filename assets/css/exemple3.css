@@ -187,12 +187,6 @@ main>.section,.section--soft{background:transparent!important}
 }
 .nav.has-chosen :is(a,.sub-toggle):not(.is-chosen){animation:none!important;opacity:.18}
 
-/* Lien choisi : le mot s'efface, puis la couleur coule sur tout l'écran */
-.is-chosen{color:transparent!important;transition:color .14s ease,background .14s ease,scale .3s cubic-bezier(.3,1.7,.5,1)!important}
-.is-chosen *{opacity:0;transition:opacity .14s ease}
-.flood{position:fixed;inset:0;pointer-events:none;will-change:clip-path}
-.drip{position:fixed;z-index:502;border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;pointer-events:none;will-change:transform}
-@media (prefers-reduced-motion:reduce){.flood,.drip{display:none}}
 
 /* Menu de téléphone : « Nos produits » se déplie et se replie */
 @media (max-width:980px){
@@ -216,3 +210,8 @@ main>.section,.section--soft{background:transparent!important}
 
 /* Le bandeau des marques défile sans jamais s'arrêter, même au survol */
 .brands:hover .brands__track{animation-play-state:running}
+
+/* Passage d'une page à l'autre : l'ancienne reste immobile, la nouvelle sort du lien cliqué (transition.js) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
