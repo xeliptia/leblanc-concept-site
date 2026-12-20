@@ -220,3 +220,10 @@ main>.section,.section--soft{background:transparent!important}
 .is-going{color:transparent!important;text-shadow:none!important;transition:none!important;animation:none!important}
 .is-going>*,.is-going svg,.is-going img{opacity:0!important;transition:none!important}
 .is-going::before,.is-going::after{opacity:0!important}
+
+/* Téléphone : l'espace sous le pied de page (laissé pour la barre Appeler / Itinéraire)
+   fait partie du pied de page, pour que le bleu aille jusqu'en bas */
+@media (max-width:720px){
+  body{padding-bottom:0!important}
+  .footer{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
