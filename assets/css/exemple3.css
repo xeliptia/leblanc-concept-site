@@ -220,3 +220,7 @@ main>.section,.section--soft{background:transparent!important}
 ::view-transition-old(lb-pick){animation:pick-out .42s cubic-bezier(.4,0,.2,1) both}
 @keyframes pick-out{0%{opacity:1;transform:scale(1)}25%{opacity:.55;transform:scale(1.06)}55%,100%{opacity:0;transform:scale(1.14)}}
 .is-chosen{transition:scale .3s cubic-bezier(.3,1.7,.5,1),background .2s ease,color .2s ease!important}
+/* Au clic, le texte du bouton s'efface tout de suite : il ne reste que sa forme, d'où sort la page */
+.is-going{color:transparent!important;text-shadow:none!important;scale:.97;transition:color .1s ease,scale .25s cubic-bezier(.3,1.7,.5,1)!important}
+.is-going>*,.is-going svg,.is-going img{opacity:0!important;transition:opacity .1s ease!important}
+.is-going::before,.is-going::after{opacity:0!important}
