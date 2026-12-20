@@ -1,0 +1,218 @@
+/* =====================================================================
+   Exemple 3 bis : le parcours de l'eau, version réaliste
+   Une vue en coupe de la maison derrière la page descend avec le défilement :
+   salle de bain, murs, chaufferie, sous-sol, égout.
+   ===================================================================== */
+
+/* Le décor : carrelage, briques, béton, terre */
+html{background:#d9dbdc}
+body{background:transparent}
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.scene__svg{position:absolute;left:0;top:0;will-change:transform}
+/* Léger vignettage, comme une photo */
+.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(10,12,16,.28))}
+
+/* Douche, robinet */
+.rain{stroke:#d6eef6;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:rain .9s linear infinite}
+@keyframes rain{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(190px);opacity:0}}
+.faucet-drop{animation:drip 2.6s cubic-bezier(.5,0,.9,.5) infinite}
+@keyframes drip{0%,40%{transform:translateY(0) scale(.4);opacity:0}50%{opacity:1;transform:translateY(0) scale(1)}100%{transform:translateY(46px);opacity:0}}
+.cistern__water{animation:sway 5s ease-in-out infinite alternate}
+.sewer__water{animation:stream 3s linear infinite}
+@keyframes sway{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes stream{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+
+/* Radiateur, chaudière, compteur */
+.heat{opacity:0;animation:heat 2.6s ease-out infinite}
+@keyframes heat{0%{opacity:0;transform:translateY(10px)}30%{opacity:.5}100%{opacity:0;transform:translateY(-30px)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate}
+.flame--in{animation-duration:.35s}
+@keyframes flicker{from{transform:scale(1,1)}to{transform:scale(.9,1.12)}}
+.boiler__glow{animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.35}to{opacity:.85}}
+.meter__needle{transform-box:fill-box;transform-origin:50% 100%;animation:needle 3s linear infinite}
+@keyframes needle{to{transform:rotate(360deg)}}
+.s-bubble{animation:sbub 4s ease-in infinite}
+@keyframes sbub{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(-120px,-14px);opacity:0}}
+
+/* Le contenu laisse voir le décor : sections transparentes, blocs de texte sur verre dépoli */
+main>.section,.section--soft{background:transparent!important}
+.section--soft::before{display:none}
+.glass,.section-head,.split>div:not(.split__media),.prose,.form,.info,.toc,.cta{background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-radius:26px;box-shadow:0 10px 40px -20px rgba(19,37,79,.35)}
+.section-head{padding:clamp(1.4rem,3vw,2.2rem) clamp(1.4rem,3vw,2.4rem);max-width:760px}
+.section-head.center{max-width:760px}
+.split>div:not(.split__media){padding:clamp(1.4rem,3vw,2.4rem)}
+.prose{padding:clamp(1.4rem,3vw,2.6rem)}
+.legal{align-items:start}
+.cta{background:rgba(19,37,79,.92)}
+.card,.feature,.cat{box-shadow:0 10px 30px -18px rgba(19,37,79,.45)}
+.card{background:#fff}
+.section--navy,main>.section.section--navy{background:rgba(19,37,79,.9)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.section--navy .split>div:not(.split__media){background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.section--navy .info{background:var(--deep-2)}
+.footer{background:rgba(13,26,56,.94)}
+.wave-wrap{opacity:.9}
+.wave--deep path{fill:rgba(19,37,79,.88)}
+.footer-wrap .wave--deep path{fill:rgba(13,26,56,.94)}
+.page-hero,.hero{z-index:1}
+
+/* Moins d'animations demandées : le décor reste, sans mouvement */
+@media (prefers-reduced-motion:reduce){
+  .scene *{animation:none!important}.rain{opacity:.6}
+}
+
+/* Fondu dans le décor : verre dépoli, bords lumineux, photos qui s'estompent */
+.glass,.section-head,.split>div:not(.split__media),.prose,.form,.info,.toc{background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.62));-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 50px -28px rgba(19,37,79,.5)}
+.card,.feature,.cat{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.72));-webkit-backdrop-filter:saturate(170%) blur(16px);backdrop-filter:saturate(170%) blur(16px);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 40px -26px rgba(19,37,79,.55)}
+.card__img{background:transparent;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.card__body{margin-top:-2.2rem;position:relative}
+.split__media{box-shadow:none;background:transparent;border-radius:28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.gallery{gap:6px;padding:6px;border-radius:22px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.7)}
+.gallery a{border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.gallery img{filter:saturate(.95)}
+
+/* Carte « Nous commandons… » : fond plein pour un texte lisible */
+.grid .card.card--cta,.card.card--cta{background:var(--teal-dark);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
+.card.card--cta .card__body p{color:#fff}
+.card.card--cta .card__more{color:#fff}
+
+/* Menu : page en cours signalée discrètement, pas de surlignage qui reste après un toucher */
+.nav a[aria-current="page"],.sub-toggle[aria-current="page"]{background:transparent;color:var(--orange-dark,#c2410c);box-shadow:none;font-weight:600}
+@media (hover:none){.nav a:hover,.sub-toggle:hover{background:transparent;color:inherit}.nav a[aria-current="page"]:hover,.sub-toggle[aria-current="page"]:hover{color:var(--orange-dark,#c2410c)}}
+.nav a,.sub-toggle{-webkit-tap-highlight-color:transparent}
+
+/* Barre Appeler / Itinéraire : sans cadre, boutons fondus dans le décor */
+.callbar{background:transparent!important;border-top:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.callbar .btn{-webkit-backdrop-filter:saturate(170%) blur(14px);backdrop-filter:saturate(170%) blur(14px);box-shadow:0 10px 26px -14px rgba(19,37,79,.55)}
+.callbar .btn--primary,.callbar .btn:first-child{background:rgba(194,65,12,.88);border-color:rgba(255,255,255,.25)}
+.callbar .btn:not(:first-child){background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.75);color:var(--ink)}
+
+
+/* =====================================================================
+   Boutons vivants : élastique sur les rangées, confirmation du clic
+   Le bouton ne disparaît jamais : il rétrécit sous le doigt, puis grandit
+   ou rétrécit selon l'action, et reste visible pendant le changement de page.
+   ===================================================================== */
+/* L'ancien « appui » de main.js est remplacé par les règles ci-dessous */
+.is-pressed,.card.is-pressed{transform:none!important}
+
+/* Élastique : l'avant suit la souris, l'arrière s'étire puis revient se recoller */
+.elastic{
+  translate:var(--tx,0px) 0;
+  scale:calc(var(--sx,1) * var(--p,1)) calc(var(--sy,1) * var(--p,1));
+  transition:translate .6s cubic-bezier(.3,1.9,.5,1),scale .6s cubic-bezier(.3,1.9,.5,1),background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+  will-change:translate,scale
+}
+.elastic.is-following{transition:translate .14s ease-out,scale .14s ease-out,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.btn-row,.nav,.callbar,.localnav__links{overflow:visible}
+
+/* Appui : le bouton rétrécit sous le doigt */
+.elastic.is-held{--p:.93}
+.card.reveal,.card{transition:opacity .8s var(--ease),transform .8s var(--ease),box-shadow .35s var(--ease),scale .5s cubic-bezier(.3,1.9,.5,1)}
+.grid .card.reveal{transition-delay:calc(var(--i,0) * 70ms),calc(var(--i,0) * 70ms),0s,0s}
+.sub a,.toc a{transition:scale .5s cubic-bezier(.3,1.9,.5,1),background .2s,color .2s}
+.card.is-held{scale:.975;transition-duration:.12s}
+.sub a.is-held,.toc a.is-held{scale:.95;transition-duration:.12s}
+
+/* Aller plus bas dans la page : il rétrécit puis revient */
+.is-shrink{animation:shrink .52s cubic-bezier(.3,1.4,.5,1)}
+@keyframes shrink{0%{scale:1}35%{scale:.86}70%{scale:1.04}100%{scale:1}}
+/* Appeler, écrire, itinéraire : il pulse en grandissant, avec une onde autour */
+.is-pulse{animation:pulse .62s cubic-bezier(.3,1.6,.5,1),halo .62s ease-out}
+@keyframes pulse{0%{scale:1}35%{scale:1.15}65%{scale:.98}100%{scale:1}}
+@keyframes halo{from{box-shadow:0 0 0 0 rgba(242,106,45,.55)}to{box-shadow:0 0 0 16px rgba(242,106,45,0)}}
+
+/* Ouvrir une autre page : le bouton grandit et reste posé sur le voile qui monte */
+.is-launch{opacity:0;transition:none!important}
+.veil{position:fixed;inset:0;z-index:401;pointer-events:none;background:#13254f;opacity:0;transition:clip-path .65s cubic-bezier(.77,0,.18,1),opacity .12s}
+.veil.is-on{opacity:1}
+.lifted{position:fixed!important;z-index:402;margin:0!important;box-sizing:border-box;pointer-events:none;transform:none!important;translate:-50% -50%;white-space:nowrap;scale:1;opacity:1!important;transition:scale .5s cubic-bezier(.3,1.7,.5,1),box-shadow .5s ease}
+.lifted.is-up{scale:1.1;box-shadow:0 26px 60px -18px rgba(0,0,0,.6)}
+.lifted.card.is-up{scale:1.05}
+.lifted.card{white-space:normal}
+.lifted .spin{width:1em;height:1em}
+
+@media (prefers-reduced-motion:reduce){
+  .elastic{translate:none;scale:none;transition:none!important}
+  .is-shrink,.is-pulse{animation:none}
+  .veil,.lifted{display:none}
+}
+
+/* =====================================================================
+   Menu : bouton à trois lignes animé, ouverture en cascade, lien choisi
+   ===================================================================== */
+/* Les trois lignes se rejoignent au centre puis pivotent en croix */
+.menu-toggle{transition:scale .45s cubic-bezier(.3,1.9,.5,1),background .2s ease}
+.menu-toggle.is-held{scale:.86;transition-duration:.12s}
+.burger{position:relative;display:block;width:24px;height:18px}
+.burger i{position:absolute;left:0;width:100%;height:2.4px;border-radius:3px;background:currentColor;transition:top .2s ease .2s,transform .25s ease 0s,opacity .15s ease .2s}
+.burger i:nth-child(1){top:0}
+.burger i:nth-child(2){top:7.8px}
+.burger i:nth-child(3){top:15.6px}
+.menu-toggle[aria-expanded="true"] .burger i{transition:top .2s ease 0s,transform .4s cubic-bezier(.3,1.7,.5,1) .18s,opacity .1s ease .1s}
+.menu-toggle[aria-expanded="true"] .burger i:nth-child(1){top:7.8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded="true"] .burger i:nth-child(2){opacity:0;transform:scaleX(.2)}
+.menu-toggle[aria-expanded="true"] .burger i:nth-child(3){top:7.8px;transform:rotate(-45deg)}
+
+@media (max-width:980px){
+  /* Pas d'étirement dans le menu empilé */
+  .nav .elastic{translate:none!important;scale:var(--p,1)!important}
+  /* Le menu se déplie depuis le haut, les liens arrivent l'un après l'autre */
+  .nav.is-open{animation:menu-in .32s cubic-bezier(.2,.8,.2,1) both;will-change:transform,opacity;contain:layout paint}
+  .nav.is-open > a,.nav.is-open .sub-toggle,.nav.is-open .sub a{animation:item-in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0) * 22ms + 40ms)}
+  .nav.is-closing{animation:menu-out .22s cubic-bezier(.5,0,.8,.4) both}
+  .nav.is-closing > a,.nav.is-closing .sub-toggle,.nav.is-closing .sub a{animation:item-out .2s ease both}
+  /* Appui sur un lien du menu : une pastille apparaît derrière le mot */
+  .nav a,.nav .sub-toggle{border-radius:12px;transform-origin:0 50%;transition:scale .4s cubic-bezier(.3,1.7,.5,1),background .2s ease,color .2s ease!important}
+  .nav a.is-held,.nav .sub-toggle.is-held{--p:.97;scale:.97;background:rgba(194,65,12,.08)}
+}
+@keyframes menu-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes menu-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-10px)}}
+@keyframes item-in{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+@keyframes item-out{to{opacity:0;translate:0 -6px}}
+
+/* Lien choisi : il se remplit de la couleur du site et grandit, sans jamais disparaître */
+.is-chosen{position:relative;z-index:5;background:var(--accent,#c2410c)!important;color:#fff!important;border-radius:999px;box-shadow:0 12px 30px -12px rgba(194,65,12,.7);scale:1.08!important;translate:none!important;transition:scale .45s cubic-bezier(.3,1.7,.5,1),background .25s ease,color .25s ease,box-shadow .3s ease!important}
+.nav a.is-chosen{padding-inline:1rem}
+@media (max-width:980px){.nav a.is-chosen{border-radius:14px;scale:1.04!important}}
+/* Les autres liens du groupe s'effacent l'un après l'autre */
+.has-chosen :is(a,.sub-toggle):not(.is-chosen){opacity:.18;transition:opacity .3s ease var(--d,0ms)!important}
+/* La page derrière s'estompe ; le bloc qui contient le lien choisi reste net */
+.is-leaving :is(main,.footer,.topbar,.callbar,.wave-wrap):not(.keep){opacity:.25;transition:opacity .35s ease}
+.is-leaving .scene{opacity:.4;transition:opacity .4s ease}
+
+@media (prefers-reduced-motion:reduce){
+  .burger i{transition:none!important}
+  .nav.is-open,.nav.is-closing,.nav :is(a,.sub-toggle){animation:none!important}
+}
+.nav.has-chosen :is(a,.sub-toggle):not(.is-chosen){animation:none!important;opacity:.18}
+
+/* Lien choisi : le mot s'efface, puis la couleur coule sur tout l'écran */
+.is-chosen{color:transparent!important;transition:color .14s ease,background .14s ease,scale .3s cubic-bezier(.3,1.7,.5,1)!important}
+.is-chosen *{opacity:0;transition:opacity .14s ease}
+.flood{position:fixed;inset:0;pointer-events:none;will-change:clip-path}
+.drip{position:fixed;z-index:502;border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;pointer-events:none;will-change:transform}
+@media (prefers-reduced-motion:reduce){.flood,.drip{display:none}}
+
+/* Menu de téléphone : « Nos produits » se déplie et se replie */
+@media (max-width:980px){
+  .nav .has-sub .sub,.nav .has-sub .sub.is-open,.nav .has-sub:focus-within .sub{display:block;position:static;visibility:visible;transform:none;overflow:hidden;max-height:0;opacity:0;padding-top:0;padding-bottom:0;transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .25s ease}
+  .nav .has-sub .sub.is-open{max-height:24rem;opacity:1;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease .05s}
+  .nav.is-open .sub a{animation:none!important}
+  .nav .sub a{opacity:0;translate:0 -8px;transition:opacity .2s ease,translate .2s ease,scale .4s cubic-bezier(.3,1.7,.5,1),background .2s ease,color .2s ease!important}
+  .nav .sub.is-open a{opacity:1;translate:0 0;transition:opacity .35s ease calc(var(--k,0) * 45ms + 60ms),translate .45s cubic-bezier(.3,1.5,.5,1) calc(var(--k,0) * 45ms + 60ms),scale .4s cubic-bezier(.3,1.7,.5,1),background .2s ease,color .2s ease!important}
+  .nav.has-chosen .sub a:not(.is-chosen){opacity:.18}
+  /* la flèche réapparaît et pivote quand la liste s'ouvre */
+  .nav .sub-toggle svg{display:block;width:20px;height:20px;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+  .nav .sub-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .nav .sub-toggle[aria-expanded="true"]{background:rgba(0,0,0,.05)}
+}
+@media (prefers-reduced-motion:reduce){.nav .sub,.nav .sub a{transition:none!important}}
+
+/* Galeries : photos élargies sur fond flou de la même photo, pour ne laisser aucun trou */
+.gallery a{position:relative;isolation:isolate}
+.gallery a.is-wide::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--src) center/cover no-repeat;filter:blur(22px) saturate(1.15) brightness(.92);transform:scale(1.1)}
+.gallery a.is-wide img{object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
+
+/* Le bandeau des marques défile sans jamais s'arrêter, même au survol */
+.brands:hover .brands__track{animation-play-state:running}

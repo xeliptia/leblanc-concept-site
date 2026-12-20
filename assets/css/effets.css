@@ -1,0 +1,83 @@
+/* =====================================================================
+   Exemple 3 : effets communs
+   S'ajoute par-dessus style.css. Tout s'arrête si le visiteur a demandé
+   moins d'animations dans les réglages de son appareil.
+   ===================================================================== */
+
+/* ---------- Ouverture : le logo apparaît, puis un rideau d'eau se lève ---------- */
+.intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--deep);pointer-events:none;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1) .15s}
+.intro img{width:110px;height:auto;opacity:0;transform:scale(.6) rotate(-25deg);animation:intro-logo .7s var(--spring) .1s forwards}
+.intro::after{content:"Leblanc Concept";position:absolute;top:calc(50% + 78px);font-family:"Montserrat",var(--font-head);font-weight:800;font-size:1.5rem;letter-spacing:-.02em;background:linear-gradient(90deg,#3fd0c0,#7fa2ff,#ff8a4c);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:intro-text .5s ease .45s forwards}
+.intro.is-gone{clip-path:inset(0 0 100% 0)}
+@keyframes intro-logo{to{opacity:1;transform:none}}
+@keyframes intro-text{to{opacity:1;transform:translateY(0)}from{transform:translateY(8px)}}
+
+/* ---------- Héros : zoom lent sur la photo, titre mot par mot ---------- */
+.hero__img{animation:kenburns 18s ease-out both;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.18)}to{transform:scale(1)}}
+.hero .container{transform:translateY(var(--hero-shift,0));opacity:var(--hero-fade,1)}
+.word{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);animation:word .8s var(--ease) forwards}
+@keyframes word{to{opacity:1;transform:none}}
+.hero .lead,.hero .btn-row{opacity:0;animation:rise .8s var(--ease) forwards}
+.hero .lead{animation-delay:.9s}
+.hero .btn-row{animation-delay:1.05s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- Bulles qui montent (sections sombres) ---------- */
+.bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bubbles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(63,208,192,.18) 60%,transparent 70%);border:1px solid rgba(255,255,255,.18);animation:bubble linear infinite}
+@keyframes bubble{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(18px,-50vh)}100%{transform:translate(-12px,-110vh);opacity:0}}
+.hero .container,.section--navy .container,.cta>*,.footer .container{position:relative;z-index:2}
+.section--navy,.footer{position:relative;overflow:hidden}
+
+/* ---------- Vagues entre les sections ---------- */
+.wave{display:block;width:100%;height:70px;margin-bottom:-1px;position:relative;z-index:1}
+.wave--deep path{fill:var(--deep)}
+.wave path.w2{opacity:.45}
+.wave path{animation:wave-move 9s ease-in-out infinite alternate}
+.wave path.w2{animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes wave-move{from{transform:translateX(0)}to{transform:translateX(-60px)}}
+.wave-wrap{line-height:0;overflow:hidden}
+
+/* ---------- Titres : trait aux couleurs du logo qui se trace ---------- */
+.section-head h2,.split h2{position:relative;padding-bottom:.35em}
+.section-head h2::after,.split h2::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:72px;border-radius:4px;background:linear-gradient(90deg,var(--logo-teal),var(--logo-blue),var(--logo-orange));transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .2s}
+.section-head.center h2::after{left:50%;margin-left:-36px}
+.is-in h2::after,.section-head.is-in h2::after{transform:scaleX(1)}
+
+/* ---------- Cartes : apparition en cascade, reflet au survol ---------- */
+.grid .card.reveal,.features .feature.reveal,.cats .cat.reveal{transition-delay:calc(var(--i,0) * 70ms)}
+.reveal{opacity:0;transform:translateY(40px) scale(.97)}
+.reveal.is-in{opacity:1;transform:none}
+.card{isolation:isolate}
+.card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 40%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+
+
+/* Galerie : photos qui se dévoilent comme un carreau qu'on pose */
+.gallery a{clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1),transform .2s var(--spring)}
+.gallery.is-in a{clip-path:inset(0 0 0 0)}
+
+/* Marques : défilement continu */
+.brands{flex-wrap:nowrap;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.brands__track{display:flex;gap:.6rem;flex:none;animation:marquee 32s linear infinite}
+.brands:hover .brands__track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(calc(-50% - .3rem))}}
+
+/* Photo du bloc showroom : légère profondeur au défilement */
+.split__media img{transform:scale(1.12) translateY(var(--py,0));transition:transform .1s linear}
+
+/* Moins d'animations demandées : tout est affiché tout de suite, sans mouvement */
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none}
+  .word,.hero .lead,.hero .btn-row{opacity:1!important;transform:none!important}
+  .bubbles{display:none}
+  .gallery a{clip-path:none}
+  .brands{flex-wrap:wrap;mask-image:none;-webkit-mask-image:none}
+  .brands__track{animation:none;flex-wrap:wrap}
+  .brands__track[aria-hidden]{display:none}
+  .section-head h2::after,.split h2::after{transform:scaleX(1)}
+}
+
+.has-intro .hero .lead{animation-delay:1.8s}.has-intro .hero .btn-row{animation-delay:1.95s}
+.cta>.bubbles{position:absolute;inset:0;z-index:0}
